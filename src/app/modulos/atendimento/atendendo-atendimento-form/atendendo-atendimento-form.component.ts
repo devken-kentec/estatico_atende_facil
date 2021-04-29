@@ -1,5 +1,3 @@
-import { PainelService } from './../../painel/shared/painel.service';
-import { PainelAListFormComponent } from './../../painel/painel-a-list-form/painel-a-list-form.component';
 import { DetalhamentoServicoService } from './../../detalhamento-servico/shared/detalhamento-servico.service';
 import { DetalhamentoServico } from './../../detalhamento-servico/shared/detalhamento-servico';
 import { AtendimentoService } from './../shared/atendimento.service';
@@ -23,6 +21,7 @@ export class AtendendoAtendimentoFormComponent implements OnInit {
   btnComecar: boolean = false;
   btnChamar: boolean = true;
   btnFinalizar: boolean = false;
+  btnIncluir: boolean = true;
   reagendar: boolean = false;
   atendimentoForm: FormGroup;
   id: number;
@@ -42,7 +41,7 @@ export class AtendendoAtendimentoFormComponent implements OnInit {
   guiche: string;
   delServicos: DetalhamentoServico[];
   cont: number = 0;
-  contI: number = 0;
+  contI: number = 1;
 
   constructor(private fb: FormBuilder,
               private globalService: GlobalService,
@@ -123,6 +122,10 @@ export class AtendendoAtendimentoFormComponent implements OnInit {
     this.atendimentoForm.get('descricao').setValue("");
     this.atendimentoForm.get('detalhamentoServico').setValue("");
     this.contI = this.contI + 1;
+
+    if (this.contI == 6){
+      this.btnIncluir = false;
+    }
   }
 
   onIncludeNew(){
@@ -138,7 +141,12 @@ export class AtendendoAtendimentoFormComponent implements OnInit {
     let fila = this.atendimentoForm.get('fila').value;
 
     this.atendimentoService.createFinalizar(fila).subscribe(
-      success => { this.btnComecar = false, this.btnChamar = false, this.reagendar = true, this.mostrarForm = false, this.globalService.infoShow("Finalizado com Sucesso!", "Atendimento")}
+      success => { this.btnComecar = false,
+                   this.btnChamar = false,
+                   this.reagendar = true,
+                   this.mostrarForm = false,
+                   this.btnFinalizar = !this.btnFinalizar,
+                   this.globalService.infoShow("Finalizado com Sucesso!", "Atendimento")}
     );
   }
 

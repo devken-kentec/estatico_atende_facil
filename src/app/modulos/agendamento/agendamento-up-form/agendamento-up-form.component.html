@@ -84,6 +84,11 @@
                 <label for="password">Senha:</label>
                 <input id="password" type="text" class="form-control" formControlName="senha" readonly="readonly"/>
             </div>
+            <div class="form-group col-md-2">
+              <button class="btn btn-primary" style="margin-top: 32px;" (click)="encaixeTecnico()" data-toggle="modal" data-target="#ModalEncaixe">
+                <i class="fas fa-puzzle-piece"></i>&nbsp;Encaixe Técnico
+              </button>
+            </div>
         </div>
       </div>
         <div class="form-row col-md-12">
@@ -94,8 +99,8 @@
                     <input id="id" type="text" class="form-control" formControlName="id" readonly="readonly"/>
                 </div>
                 <div class="form-group col-md-3" formGroupName="calendario">
-                    <label for="cpf">Calendário:</label>
-                    <input id="cpf" type="date" class="form-control" formControlName="dia" readonly="readonly"/>
+                    <label for="cal">Calendário:</label>
+                    <input id="cal" type="date" class="form-control" formControlName="dia" readonly="readonly"/>
                 </div>
                 <div class="form-group col-md-3">
                     <label for="hInicial">Hora Inicial:</label>
@@ -119,8 +124,8 @@
                 </div>
             </div>
 			<div class="form-group col-md-3" formGroupName="servico">
-				<label for="unidade" >Tipo serviço:</label>
-				<input id="cpf" type="text" class="form-control" formControlName="descricao" readonly="readonly"/>
+				<label for="serv" >Tipo serviço:</label>
+				<input id="serv" type="text" class="form-control" formControlName="descricao" readonly="readonly"/>
 			</div>
 			<div class="form-group col-md-3">
 				<label for="quant">Total de atendimento:</label>
@@ -129,7 +134,53 @@
         </div>
         </div>
       </div>
+    <!-- Modal -->
+    <div class="modal fade"
+         id="ModalEncaixe"
+         tabindex="-1"
+         role="dialog"
+         aria-labelledby="TituloModalCentralizado"
+         aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="TituloModalCentralizado">Vamos lá! </h5>
+          </div>
+              <div class="modal-body">
+                <div class="d-flex justify-content-center" style="font-weight: bold;">CONFIRMAR ENCAIXE TÉCNICO?</div><br/>
+                <div class="d-flex justify-content-center form-row col-md-12">
+                  <div *ngIf="!adicCPF" class="form-group col-md-5">
+                    <span>CPF/CNPJ AVULSO OU</span>
+                  </div>
+                  <div *ngIf="adicCPF" class="form-group col-md-5">
+                    <label for="cpfN">Novo CPF/CNPJ:</label>
+                    <input id="cpfN" type="text" class="form-control" formControlName="cpfCnpjNovo" (blur)="novoCpf()"/>
+                  </div>
+                  <div class="form-group col-md-5" *ngIf="!adicCPF">
+                    <button type="button" class="btn btn-info"  (click)="adicionaCpf()">
+                      <i class="far fa-hand-point-right"></i>&nbsp;Informar CPF/CNPJ
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-danger" data-dismiss="modal">
+                  <i class="fas fa-window-close"></i>&nbsp;Fechar
+                </button>
+                <button class="btn btn-success" (click)="incluir()">
+                    <i class="fas fa-save"></i> &nbsp;Incluir
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!--Fim da modal-->
     </form>
+
+
+
+
+
 
 
 

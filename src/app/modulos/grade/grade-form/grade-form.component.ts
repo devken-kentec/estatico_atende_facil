@@ -86,7 +86,7 @@ export class GradeFormComponent implements OnInit {
       let horaFin1Int = parseInt(horaFin1);
 
       let totInMin = horaIni1Min + horaFin1Int;
-      console.log(totInMin);
+      //console.log(totInMin);
 
       let horaIni2 = hora2.substring(0,2);
       let horaFin2 = hora2.substring(3,5);
@@ -96,7 +96,7 @@ export class GradeFormComponent implements OnInit {
 
       let totFinMin = horaIni2Min + horaFin2Int;
 
-      console.log(totFinMin);
+      //console.log(totFinMin);
 
       let difHora = totFinMin - totInMin;
 		  let difHoraI = difHora/60;

@@ -102,7 +102,7 @@
             <td>{{ agendamento.grade.servico.sigla }}</td>
             <td>{{ agendamento.grade.calendario.dia | date: 'dd/MM/yyyy' }}</td>
             <td>
-              <button (click)="editUp(agendamento.id)" class="btn btn-outline-info btn-sm" data-toggle="tooltip" data-placement="top" title="Editar agendamento?"><i class="far fa-edit"></i></button>
+              <button (click)="editUp(agendamento.id)" class="btn btn-outline-info btn-sm" data-toggle="tooltip" data-placement="top" title="Editar agendamento?" *ngIf="agendamento.statusAgendamento != 'Finalizado' "><i class="far fa-edit"></i></button>
             </td>
           </tr>
         </tbody>

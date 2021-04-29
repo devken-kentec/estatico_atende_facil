@@ -1,5 +1,4 @@
 import { GlobalService } from './../../shared/global.service';
-import { AppComponent } from './../../../app.component';
 import { ActivatedRoute } from '@angular/router';
 import { ServidorService } from './../../servidor/shared/servidor.service';
 import { Role } from './../shared/role';

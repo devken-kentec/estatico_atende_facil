@@ -1,3 +1,4 @@
+import { GlobalService } from './../../shared/global.service';
 import { FormGroup, FormBuilder } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { Component, OnInit } from '@angular/core';
@@ -12,10 +13,13 @@ export class AgendamentoUpFormComponent implements OnInit {
 
   agenUpForm: FormGroup;
   dataFormatada;
+  adicCPF: boolean = false;
+  incluirCpf: any;
 
   constructor(private route: ActivatedRoute,
               private fb: FormBuilder,
-              private agendamentoService: AgendamentoService) { }
+              private agendamentoService: AgendamentoService,
+              private globalService: GlobalService) { }
 
   ngOnInit(): void {
 
@@ -34,6 +38,8 @@ export class AgendamentoUpFormComponent implements OnInit {
       prioridade: ['', []],
       senha: ['', []],
       statusAgendamento: ['', []],
+      cpfCnpjAvulso: ['', []],
+      cpfCnpjNovo: ['', []],
       grade: this.fb.group({
         id:['', []],
         intervalo:['', []],
@@ -82,6 +88,30 @@ export class AgendamentoUpFormComponent implements OnInit {
 
   updateAgenUpForm(agendamento){
     this.agenUpForm.patchValue(agendamento);
+  }
+
+  encaixeTecnico() {
+     let avulso: string = "99999999999";
+     this.agenUpForm.get("cpfCnpjAvulso").setValue(avulso);
+  }
+
+  adicionaCpf(){
+    this.adicCPF = true
+  }
+
+  novoCpf(){
+    let novo = this.agenUpForm.get("cpfCnpjNovo").value;
+    this.agenUpForm.get("cpfCnpjAvulso").setValue(novo);
+  }
+
+  incluir(){
+    let id = this.agenUpForm.get("id").value;
+    let cpfCnpj = this.agenUpForm.get("cpfCnpjAvulso").value;
+
+    this.agendamentoService.encaixeTecnico(id, cpfCnpj).subscribe(
+      success => { this.globalService.saveShow("Realizado com Sucesso!", "Encaixe") },
+      error => { this.globalService.alertShow("Algo está errado!", "OPS!")}
+    );
   }
 
 }

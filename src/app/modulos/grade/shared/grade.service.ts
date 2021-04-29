@@ -26,14 +26,14 @@ export class GradeService {
   }
 
   buscaAvancada(unidade, dataInicial, dataFinal, servico){
-    
+
        const httParams = new HttpParams()
        .set("unidade", unidade)
        .set("dataInicial", dataInicial)
        .set("dataFinal", dataFinal)
        .set("servico", servico);
        const url = this.API + "/buscar?" + httParams;
-       
+
        return this.http.get<Grade[]>(url).pipe(
          take(1)
        );
@@ -57,5 +57,11 @@ export class GradeService {
     } else {
       return this.create(grade);
     }
+  }
+
+  liberarGrade(id){
+    return this.http.get(`${this.API}/liberarGrade/${id}`).pipe(
+      take(1)
+    )
   }
 }

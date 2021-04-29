@@ -26,6 +26,12 @@ export class AgendamentoService {
     );
   }
 
+  encaixeTecnico(id, cpfCnpj){
+    return this.http.get(`${this.API}/encaixeTecnico/${id}/${cpfCnpj}`).pipe(
+      take(1)
+    );
+  }
+
   buscaAvancada(unidade, dataInicial, dataFinal, servico, statusAgendamento){
     const httpParams = new HttpParams()
     .set("unidade", unidade)
@@ -43,6 +49,12 @@ export class AgendamentoService {
     const params = new HttpParams().set('page', page).set('size', size);
     return this.http.get<AgendaPaginada>(`${this.API}/agendaPage?${params.toString()}`).pipe(
       take(1)
+    );
+  }
+
+  excluirAgendamento(gradeId){
+    return this.http.get(`${this.API}/exclusaoAgendamento/${gradeId}`).pipe(
+        take(1)
     );
   }
 

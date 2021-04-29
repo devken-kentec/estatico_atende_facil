@@ -120,7 +120,7 @@
                         </div>
                         <div class="form-row col-md-12">
                             <div class="form-group col-md-12">
-                                <button type="button" class="btn btn-success" (click)="onInclude()"><i class="fas fa-play"></i>&#160;Incluir {{ contI }}</button>
+                                <button *ngIf="btnIncluir" type="button" class="btn btn-success" (click)="onInclude()"><i class="fas fa-play"></i>&#160;Incluir {{ contI }}º</button>
                             </div>
                         </div>
                     </div>

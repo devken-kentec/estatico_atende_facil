@@ -7,11 +7,12 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { GradeRoutingModule } from './grade-routing.module';
 import { GradeFormComponent } from './grade-form/grade-form.component';
 import { GradeListComponent } from './grade-list/grade-list.component';
+import { GradeLiberacaoFormComponent } from './grade-liberacao-form/grade-liberacao-form.component';
 
 
 
 @NgModule({
-  declarations: [GradeFormComponent, GradeListComponent],
+  declarations: [GradeFormComponent, GradeListComponent, GradeLiberacaoFormComponent],
   imports: [
     CommonModule,
     GradeRoutingModule,

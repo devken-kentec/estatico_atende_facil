@@ -41,7 +41,7 @@ export class PainelAListFormComponent implements OnInit {
       console.log("Chamando");
       this.listarPainelA();
       this.listarChamada();
-      
+
     });
   }
 
@@ -59,10 +59,10 @@ export class PainelAListFormComponent implements OnInit {
       this.servico = chamada.servico;
       this.unidade = chamada.unidade;
       this.data = this.globalService.formatarDate(chamada.chamada);
-      this.hora = this.globalService.formatarTime(chamada.chamada);   
+      this.hora = this.globalService.formatarTime(chamada.chamada);
       this.prioridade = chamada.prioridade;
        }
-    ); 
+    );
   }
 
   listarPainelA(){
@@ -73,7 +73,7 @@ export class PainelAListFormComponent implements OnInit {
 
   formatarData(data: string){
     let date = this.globalService.formatarDate(data);
-    return date 
+    return date
   }
 
   formatarHora(hora: string){

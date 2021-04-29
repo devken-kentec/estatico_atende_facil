@@ -1,3 +1,4 @@
+import { Contribuinte } from './../../contribuinte/shared/contribuinte';
 import { DetalhamentoServico } from './../../detalhamento-servico/shared/detalhamento-servico';
 import { Grade } from '../../grade/shared/grade';
 
@@ -10,5 +11,5 @@ export interface Agendamento {
     statusAgendamento: string;
     grade: Grade;
     detalhamentoServico: DetalhamentoServico;
-    contribuinte: string;
+    contribuinte: Contribuinte;
 }

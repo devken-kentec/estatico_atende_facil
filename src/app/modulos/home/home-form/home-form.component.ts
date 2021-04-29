@@ -16,10 +16,8 @@ export class HomeFormComponent implements OnInit {
 
   }
 
-
   pagarNome(){
     let nome: string =this.globalService.getNome();
     return nome;
   }
-
 }
