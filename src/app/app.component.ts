@@ -275,10 +275,6 @@ export class AppComponent implements OnInit {
 
   exit(){
     document.location.reload();
-    if (this.role == null){
-      this.router.navigate(['/login']);
-    }
-
   }
 
   ampliarTela(){
