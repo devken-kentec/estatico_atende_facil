@@ -8,11 +8,12 @@ import { GradeRoutingModule } from './grade-routing.module';
 import { GradeFormComponent } from './grade-form/grade-form.component';
 import { GradeListComponent } from './grade-list/grade-list.component';
 import { GradeLiberacaoFormComponent } from './grade-liberacao-form/grade-liberacao-form.component';
+import { GradeMultiFormComponent } from './grade-multi-form/grade-multi-form.component';
 
 
 
 @NgModule({
-  declarations: [GradeFormComponent, GradeListComponent, GradeLiberacaoFormComponent],
+  declarations: [GradeFormComponent, GradeListComponent, GradeLiberacaoFormComponent, GradeMultiFormComponent],
   imports: [
     CommonModule,
     GradeRoutingModule,

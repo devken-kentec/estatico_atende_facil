@@ -114,12 +114,12 @@ export class GradeFormComponent implements OnInit {
 
       this.horaTotal = difHoraI;
       this.minutoTotal = difHoraM;
-      this.mediaAtenHora = media;
-      this.totAtend = totalQuant;
-      this.corrVaga = corVagas;
+      this.mediaAtenHora = Math.trunc(media);
+      this.totAtend = Math.trunc(totalQuant);
+      this.corrVaga = Math.trunc(corVagas);
 
-    this.gradeForm.get('quantidade').setValue(totalQuant);
-    this.gradeForm.get('correcaoHora').setValue(corVagas);
+    this.gradeForm.get('quantidade').setValue(Math.trunc(totalQuant));
+    this.gradeForm.get('correcaoHora').setValue(Math.trunc(corVagas));
     //this.gradeForm.get('configurado').setValue("c");
     //this.gradeForm.get('gerado').setValue("n");
   }

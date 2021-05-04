@@ -59,6 +59,12 @@ export class GradeService {
     }
   }
 
+  saveGradeMultipla(grade){
+    return this.http.post(`${this.API}/multipla`, grade).pipe(
+      take(1)
+    );
+  }
+
   liberarGrade(id){
     return this.http.get(`${this.API}/liberarGrade/${id}`).pipe(
       take(1)
