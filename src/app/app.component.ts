@@ -273,10 +273,6 @@ export class AppComponent implements OnInit {
     this.router.navigate(['/login']);
   }
 
-  exit(){
-    document.location.reload();
-  }
-
   ampliarTela(){
     this.mostrarMenu = !this.mostrarMenu;
     this.telaAmpliada = !this.telaAmpliada;
