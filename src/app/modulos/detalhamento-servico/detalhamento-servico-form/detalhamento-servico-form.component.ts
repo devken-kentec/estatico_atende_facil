@@ -38,6 +38,7 @@ export class DetalhamentoServicoFormComponent implements OnInit {
       id:[null, []],
       descricao: ['',[]],
       detalhamento: ['',[]],
+      vinculo: ['',[]],
       servico: this.fb.group({
         id:[null, []],
         descricao: ['',[]]

@@ -133,7 +133,7 @@
                             <label for="detalheServico">Detalhamento de Serviços:</label>
                             <select class="form-control" id="detalheServico" formControlName="detalhamentoServico">
                                 <option value="">Escolha o serviço realizado</option>
-                                <option *ngFor="let delServico of delServicos" [value]="delServico.id">{{delServico.descricao}}</option>
+                                <option *ngFor="let servicoPerfil of detalhamentoServicosPerfil" [value]="servicoPerfil.id">{{servicoPerfil.descricao}}</option>
                             </select>
                         </div>
                         </div>

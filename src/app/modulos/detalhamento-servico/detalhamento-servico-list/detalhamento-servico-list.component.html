@@ -25,6 +25,7 @@
             <th>Descrição</th>
             <th>Detalhamento</th>
             <th>Sigla</th>
+            <th>Vínculo</th>
             <th>Serviço</th>
             <th>Ações</th>
           </tr>
@@ -35,6 +36,7 @@
             <td>{{detalhamentoServico.descricao}}</td>
             <td>{{detalhamentoServico.detalhamento}}</td>
             <td>{{detalhamentoServico.servico.sigla}}</td>
+            <td>{{detalhamentoServico.vinculo}}</td>
             <td>{{detalhamentoServico.servico.descricao}}</td>
             <td>
               <button (click)="onEdit(detalhamentoServico.id)" class="btn btn-outline-info btn-sm"><i class="far fa-edit"></i></button>

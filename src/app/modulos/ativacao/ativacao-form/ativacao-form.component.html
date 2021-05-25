@@ -33,7 +33,7 @@
                     </div>
                     <div class="form-row col-md-12" *ngIf="mostra">
                       <div class="form-group col-md-12" >
-                        <label for="calendario">Detalhamento do Serviço:</label>
+                        <label for="calendario">Orgão:</label>
                           <select  class="form-control" id="calendario" formControlName="detalhamentoServicoId">
                             <option *ngFor="let detalhamentoServico of detalhamentoServicos" [value]="detalhamentoServico.id">{{detalhamentoServico.descricao}}</option>
                           </select>

@@ -85,7 +85,6 @@ export class GradeListComponent implements OnInit {
   }
 
   comboBox(){
-
     this.unidadeService.listUnidadeGenerica(this.globalService.getRole(), this.globalService.getUnidadeId()).subscribe(
       dados=> this.unidades = dados
     );

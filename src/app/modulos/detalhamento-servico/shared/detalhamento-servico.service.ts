@@ -21,6 +21,12 @@ export class DetalhamentoServicoService {
     );
   }
 
+  listDetalhamentoServicoAtendimento(){
+    return this.http.get<DetalhamentoServico[]>(`${this.API}/listar/servico/atendimento`).pipe(
+      take(1)
+    );
+  }
+
   listDetalhamentoServicoPaginado(page, size){
     const params = new HttpParams().set('page', page).set('size', size);
     return this.http.get<DetalhamentoServicoPaginado>(`${this.API}/detalhamentoServicoPage?${params.toString()}`).pipe(

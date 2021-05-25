@@ -155,7 +155,6 @@ export class AtivacaoFormComponent implements OnInit {
       this.ativacaoService.updateAgendamento(this.ativaForm.get('id').value).subscribe(
         success => { this.onSubmit() }
       );
-
     }
 
     onSubmit(){

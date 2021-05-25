@@ -4,5 +4,6 @@ export interface DetalhamentoServico {
     id: number;
     descricao: string;
     detalhamento: string;
+    vinculo: string;
     servico: Servico;
 }

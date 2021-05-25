@@ -40,6 +40,7 @@ export class AtendendoAtendimentoFormComponent implements OnInit {
   statusAtendente: string;
   guiche: string;
   delServicos: DetalhamentoServico[];
+  detalhamentoServicosPerfil: DetalhamentoServico [];
   cont: number = 0;
   contI: number = 1;
 
@@ -155,9 +156,15 @@ export class AtendendoAtendimentoFormComponent implements OnInit {
   }
 
   comboBox(){
-    this.detalhamentoServicoService.listDetalhamentoServico().subscribe(
+    this.detalhamentoServicoService.listDetalhamentoServicoAtendimento().subscribe(
       dados => this.delServicos = dados
     );
+
+
+    this.detalhamentoServicoService.listDetalhamentoServico().subscribe(
+      dados=> this.detalhamentoServicosPerfil = dados
+    );
+
   }
 
   mudarCor(priodidade: string){
