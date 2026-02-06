@@ -14,7 +14,7 @@ export class AppComponent implements OnInit {
   nome: string = '';
   role: string = '';
   unidade: string = '';
-  mostrarMenu: boolean = false;
+  mostrarMenu: boolean = true;
   btnRedimensionar: boolean = false;
   telaAmpliada: boolean = false;
   visGrade: boolean = false;
@@ -68,7 +68,7 @@ export class AppComponent implements OnInit {
     this.globalService.gTipo.subscribe(
       tipo => { this.role = tipo
 
-        if(tipo === "Administrador"){
+        // if(tipo === "Administrador"){
           this.visGrade = true;
               this.libGrade = true;
           this.visRecep = true;
@@ -96,178 +96,178 @@ export class AppComponent implements OnInit {
           this.p05 = true;
           this.p06 = true;
           this.btnRedimensionar = true;
-        } else if(tipo === "Operador"){
-          this.visGrade = true;
-              this.libGrade = true;
-          this.visRecep = false;
-          this.visAtend = false;
-          this.visCont = true;
-          this.visConf =  true;
-              this.vco = true;
-              this.vcu = true;
-              this.vcs = true;
-              this.vcds = true;
-              this.vcg = true;
-              this.vcc = true;
-              this.vcic = true;
-              this.vca = true;
-              this.vcsr = true;
-              this.vcpa = true;
-              this.vcm = true;
-          this.visUp = true;
-          this.visRel = true;
-          this.visPan = false;
-          this.btnRedimensionar = true;
-        } else if(tipo === "Coordenação"){
-          this.visGrade = true;
-              this.libGrade = true;
-          this.visRecep = true;
-          this.visAtend = true;
-          this.visCont = true;
-          this.visConf =  true;
-              this.vco = false;
-              this.vcu = false;
-              this.vcs = false;
-              this.vcds = false;
-              this.vcg = false;
-              this.vcc = false;
-              this.vcic = false;
-              this.vca = true;
-              this.vcsr = true;
-              this.vcpa = true;
-              this.vcm = false;
-          this.visRel = true;
-          this.visPan = false;
-          this.btnRedimensionar = true;
-        } else if(tipo === "Supervisão"){
-          this.visGrade = true;
-              this.libGrade = true;
-          this.visRecep = true;
-          this.visAtend = true;
-          this.visCont = true;
-          this.visConf =  true;
-              this.vco = false;
-              this.vcu = false;
-              this.vcs = false;
-              this.vcds = false;
-              this.vcg = false;
-              this.vcc = false;
-              this.vcic = false;
-              this.vca = true;
-              this.vcsr = true;
-              this.vcpa = true;
-              this.vcm = false;
-          this.visRel = true;
-          this.visPan = false;
-          this.btnRedimensionar = true;
-        } else if(tipo === "Apoio Administrativo"){
-          this.visGrade = false;
-          this.visRecep = true;
-          this.visAtend = true;
-          this.visCont = true;
-          this.visConf =  false;
-          this.visRel = true;
-          this.visPan = false;
-          this.btnRedimensionar = true;
-        } else if(tipo === "Apoio de Informática"){
-          this.visGrade = true;
-          this.visRecep = true;
-          this.visAtend = true;
-          this.visCont = true;
-          this.visConf =  true;
-                this.vco = false;
-                this.vcu = false;
-                this.vcs = false;
-                this.vcds = false;
-                this.vcg = false;
-                this.vcc = false;
-                this.vcic = false;
-                this.vca = true;
-                this.vcsr = true;
-                this.vcpa = true;
-                this.vcm = false;
-          this.visRel = true;
-          this.visPan = false;
-          this.btnRedimensionar = true;
-        } else if(tipo === "Recepção/Informação"){
-          this.visGrade = false;
-          this.visRecep = true;
-          this.visAtend = true;
-          this.visCont = true;
-          this.visConf =  false;
-          this.visRel = false;
-          this.visPan = false;
-          this.btnRedimensionar = true;
-        } else if(tipo === "Atendente"){
-          this.visGrade = false;
-          this.visRecep = true;
-          this.visAtend = true;
-          this.visCont = true;
-          this.visConf =  false;
-          this.visRel = false;
-          this.visPan = false;
-          this.btnRedimensionar = true;
-        } else if (tipo === "Painel01"){
-          this.visGrade = false;
-          this.visRecep = false;
-          this.visAtend = false;
-          this.visCont = false;
-          this.visConf =  false;
-          this.visRel = false;
-          this.visPan = true;
-          this.p01 = true;
-          this.btnRedimensionar = true;
-        } else if (tipo === "Painel02"){
-          this.visGrade = false;
-          this.visRecep = false;
-          this.visAtend = false;
-          this.visCont = false;
-          this.visConf =  false;
-          this.visRel = false;
-          this.visPan = true;
-          this.p02 = true;
-          this.btnRedimensionar = true;
-        } else if (tipo === "Painel03"){
-          this.visGrade = false;
-          this.visRecep = false;
-          this.visAtend = false;
-          this.visCont = false;
-          this.visConf =  false;
-          this.visRel = false;
-          this.visPan = true;
-          this.p03 = true;
-          this.btnRedimensionar = true;
-        } else if (tipo === "Painel04"){
-          this.visGrade = false;
-          this.visRecep = false;
-          this.visAtend = false;
-          this.visCont = false;
-          this.visConf =  false;
-          this.visRel = false;
-          this.visPan = true;
-          this.p04 = true;
-          this.btnRedimensionar = true
-        } else if (tipo === "Painel05"){
-          this.visGrade = false;
-          this.visRecep = false;
-          this.visAtend = false;
-          this.visCont = false;
-          this.visConf =  false;
-          this.visRel = false;
-          this.visPan = true;
-          this.p05 = true;
-          this.btnRedimensionar = true;
-        } else if (tipo === "Painel06"){
-          this.visGrade = false;
-          this.visRecep = false;
-          this.visAtend = false;
-          this.visCont = false;
-          this.visConf =  false;
-          this.visRel = false;
-          this.visPan = true;
-          this.p06 = true;
-          this.btnRedimensionar = true;
-        }
+        // } else if(tipo === "Operador"){
+        //   this.visGrade = true;
+        //       this.libGrade = true;
+        //   this.visRecep = false;
+        //   this.visAtend = false;
+        //   this.visCont = true;
+        //   this.visConf =  true;
+        //       this.vco = true;
+        //       this.vcu = true;
+        //       this.vcs = true;
+        //       this.vcds = true;
+        //       this.vcg = true;
+        //       this.vcc = true;
+        //       this.vcic = true;
+        //       this.vca = true;
+        //       this.vcsr = true;
+        //       this.vcpa = true;
+        //       this.vcm = true;
+        //   this.visUp = true;
+        //   this.visRel = true;
+        //   this.visPan = false;
+        //   this.btnRedimensionar = true;
+        // } else if(tipo === "Coordenação"){
+        //   this.visGrade = true;
+        //       this.libGrade = true;
+        //   this.visRecep = true;
+        //   this.visAtend = true;
+        //   this.visCont = true;
+        //   this.visConf =  true;
+        //       this.vco = false;
+        //       this.vcu = false;
+        //       this.vcs = false;
+        //       this.vcds = false;
+        //       this.vcg = false;
+        //       this.vcc = false;
+        //       this.vcic = false;
+        //       this.vca = true;
+        //       this.vcsr = true;
+        //       this.vcpa = true;
+        //       this.vcm = false;
+        //   this.visRel = true;
+        //   this.visPan = false;
+        //   this.btnRedimensionar = true;
+        // } else if(tipo === "Supervisão"){
+        //   this.visGrade = true;
+        //       this.libGrade = true;
+        //   this.visRecep = true;
+        //   this.visAtend = true;
+        //   this.visCont = true;
+        //   this.visConf =  true;
+        //       this.vco = false;
+        //       this.vcu = false;
+        //       this.vcs = false;
+        //       this.vcds = false;
+        //       this.vcg = false;
+        //       this.vcc = false;
+        //       this.vcic = false;
+        //       this.vca = true;
+        //       this.vcsr = true;
+        //       this.vcpa = true;
+        //       this.vcm = false;
+        //   this.visRel = true;
+        //   this.visPan = false;
+        //   this.btnRedimensionar = true;
+        // } else if(tipo === "Apoio Administrativo"){
+        //   this.visGrade = false;
+        //   this.visRecep = true;
+        //   this.visAtend = true;
+        //   this.visCont = true;
+        //   this.visConf =  false;
+        //   this.visRel = true;
+        //   this.visPan = false;
+        //   this.btnRedimensionar = true;
+        // } else if(tipo === "Apoio de Informática"){
+        //   this.visGrade = true;
+        //   this.visRecep = true;
+        //   this.visAtend = true;
+        //   this.visCont = true;
+        //   this.visConf =  true;
+        //         this.vco = false;
+        //         this.vcu = false;
+        //         this.vcs = false;
+        //         this.vcds = false;
+        //         this.vcg = false;
+        //         this.vcc = false;
+        //         this.vcic = false;
+        //         this.vca = true;
+        //         this.vcsr = true;
+        //         this.vcpa = true;
+        //         this.vcm = false;
+        //   this.visRel = true;
+        //   this.visPan = false;
+        //   this.btnRedimensionar = true;
+        // } else if(tipo === "Recepção/Informação"){
+        //   this.visGrade = false;
+        //   this.visRecep = true;
+        //   this.visAtend = true;
+        //   this.visCont = true;
+        //   this.visConf =  false;
+        //   this.visRel = false;
+        //   this.visPan = false;
+        //   this.btnRedimensionar = true;
+        // } else if(tipo === "Atendente"){
+        //   this.visGrade = false;
+        //   this.visRecep = true;
+        //   this.visAtend = true;
+        //   this.visCont = true;
+        //   this.visConf =  false;
+        //   this.visRel = false;
+        //   this.visPan = false;
+        //   this.btnRedimensionar = true;
+        // } else if (tipo === "Painel01"){
+        //   this.visGrade = false;
+        //   this.visRecep = false;
+        //   this.visAtend = false;
+        //   this.visCont = false;
+        //   this.visConf =  false;
+        //   this.visRel = false;
+        //   this.visPan = true;
+        //   this.p01 = true;
+        //   this.btnRedimensionar = true;
+        // } else if (tipo === "Painel02"){
+        //   this.visGrade = false;
+        //   this.visRecep = false;
+        //   this.visAtend = false;
+        //   this.visCont = false;
+        //   this.visConf =  false;
+        //   this.visRel = false;
+        //   this.visPan = true;
+        //   this.p02 = true;
+        //   this.btnRedimensionar = true;
+        // } else if (tipo === "Painel03"){
+        //   this.visGrade = false;
+        //   this.visRecep = false;
+        //   this.visAtend = false;
+        //   this.visCont = false;
+        //   this.visConf =  false;
+        //   this.visRel = false;
+        //   this.visPan = true;
+        //   this.p03 = true;
+        //   this.btnRedimensionar = true;
+        // } else if (tipo === "Painel04"){
+        //   this.visGrade = false;
+        //   this.visRecep = false;
+        //   this.visAtend = false;
+        //   this.visCont = false;
+        //   this.visConf =  false;
+        //   this.visRel = false;
+        //   this.visPan = true;
+        //   this.p04 = true;
+        //   this.btnRedimensionar = true
+        // } else if (tipo === "Painel05"){
+        //   this.visGrade = false;
+        //   this.visRecep = false;
+        //   this.visAtend = false;
+        //   this.visCont = false;
+        //   this.visConf =  false;
+        //   this.visRel = false;
+        //   this.visPan = true;
+        //   this.p05 = true;
+        //   this.btnRedimensionar = true;
+        // } else if (tipo === "Painel06"){
+        //   this.visGrade = false;
+        //   this.visRecep = false;
+        //   this.visAtend = false;
+        //   this.visCont = false;
+        //   this.visConf =  false;
+        //   this.visRel = false;
+        //   this.visPan = true;
+        //   this.p06 = true;
+        //   this.btnRedimensionar = true;
+        // }
       }
     );
     this.router.navigate(['/login']);

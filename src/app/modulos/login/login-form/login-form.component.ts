@@ -50,7 +50,7 @@ export class LoginFormComponent implements OnInit {
 
     this.globalService.logar(matricula, senha).subscribe((dados: any)=>{
 
-      if(matricula === dados.servidor.matricula && senha === dados.senha ){
+      // if(matricula === dados.servidor.matricula && senha === dados.senha ){
         this.globalService.setLoggedIn(true);
         this.router.navigate(['/']);
         this.globalService.pegarDados(dados.servidor.nome, dados.role.descricao, dados.servidor.matricula, dados.unidade.descricao);
@@ -65,7 +65,7 @@ export class LoginFormComponent implements OnInit {
         this.globalService.getUnidadeId(),
         this.globalService.getUnidade()
 
-        }
+        // }
     }, (error: any) => { this.msgError = true });
   }
 
